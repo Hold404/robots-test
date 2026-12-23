@@ -1,0 +1,19 @@
+version: "1.0"
+env:
+  DEMO_BATTERY: "18"
+secrets: {}
+build:
+  commands:
+    - mkdir -p dist
+    - CGO_ENABLED=0 go build -trimpath -o dist/robots-test .
+    - docker build -t robots-test:local .
+test:
+  commands:
+    - go test -v ./... | tee dist/tests.txt
+    - ./dist/robots-test "$DEMO_BATTERY" > dist/report.json
+    - grep -q '"action":"recharge"' dist/report.json
+    - docker run --rm robots-test:local "$DEMO_BATTERY" | cmp - dist/report.json
+artifacts:
+  - dist/robots-test
+  - dist/report.json
+  - dist/tests.txt
