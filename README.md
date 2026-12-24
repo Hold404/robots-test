@@ -15,6 +15,7 @@ For a repeatable smoke test change `DEMO_BATTERY` from `"18"` to `"19"`.
 Both values request a recharge. A value of `"21"` deliberately fails the
 hosted test while the Go unit tests still pass. Revert to restore green.
 
-On success expect the Linux binary, JSON report, test log and a container
-image. The hosted runner needs Go, Docker and a Linux shell. GitHub Actions
-only runs the Go checks. Never commit credentials or deployment keys.
+On success expect the Linux binary, JSON report and test log in Builds.
+The release candidate is a separate ARM64 package, `dist/robots-test.deb`.
+The hosted runner needs Linux ARM64, Go, Bash, GNU tar, gzip and ar.
+GitHub Actions only runs the Go checks. Never commit credentials or deployment keys.
