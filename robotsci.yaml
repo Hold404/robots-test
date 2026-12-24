@@ -17,3 +17,6 @@ artifacts:
   - dist/robots-test
   - dist/report.json
   - dist/tests.txt
+release:
+  type: docker
+  image: robots-test
