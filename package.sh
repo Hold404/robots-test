@@ -2,7 +2,7 @@
 set -euo pipefail
 mkdir -p dist/pkg/DEBIAN dist/pkg/usr/bin
 install -m 755 dist/robots-test dist/pkg/usr/bin/robots-test
-printf '%s\n' 'Package: robots-test' 'Version: 1.0.0' 'Architecture: arm64' 'Maintainer: RobotsCI Test <test@example.invalid>' 'Description: Robot battery simulator' > dist/pkg/DEBIAN/control
+printf '%s\n' 'Package: robots-test' 'Version: 1.0.0' 'Architecture: arm64' 'Maintainer: Runsted Test <test@example.invalid>' 'Description: Robot battery simulator' > dist/pkg/DEBIAN/control
 (
   cd dist
   printf '2.0\n' > debian-binary
